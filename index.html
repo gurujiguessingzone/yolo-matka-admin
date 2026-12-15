@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOLO MATKA • Master Admin Panel</title>
+  <link rel="stylesheet" href="admin.css" />
+  <script src="supabase.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <!-- ADMIN LOGIN SCREEN -->
+  <div id="adminLoginScreen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-badge">MASTER CONTROL</div>
+      <h1>YOLO MATKA ADMIN</h1>
+      <p class="login-sub">एडमिन पैनल में लॉगिन करें और लाइव सिस्टम कंट्रोल करें</p>
+      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+        <div class="field">
+          <label>Admin Username</label>
+          <input type="text" id="adminUserInput" placeholder="admin" required />
+        </div>
+        <div class="field">
+          <label>Admin Password</label>
+          <input type="password" id="adminPassInput" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-primary" id="adminLoginBtn">LOGIN TO PANEL</button>
+      </form>
+      <div id="adminLoginMsg" class="msg-box"></div>
+    </div>
+  </div>
+
+  <!-- MASTER ADMIN SHELL -->
+  <div id="adminShell" class="admin-shell hidden">
+    <aside class="sidebar" id="adminSidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">YM</div>
+        <div>
+          <div class="brand-name">YOLO MATKA</div>
+          <div class="brand-tag">MASTER ADMIN</div>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-tab="dashboard" onclick="switchAdminTab('dashboard', this)">📊 Dashboard</button>
+        <button class="nav-item" data-tab="markets" onclick="switchAdminTab('markets', this)">🕒 Markets & Timings</button>
+        <button class="nav-item" data-tab="results" onclick="switchAdminTab('results', this)">🏆 Result & Auto Win</button>
+        <button class="nav-item" data-tab="load" onclick="switchAdminTab('load', this)">📈 0–9 & Pana Load</button>
+        <button class="nav-item" data-tab="funds" onclick="switchAdminTab('funds', this)">💳 Deposit & Withdraw</button>
+        <button class="nav-item" data-tab="users" onclick="switchAdminTab('users', this)">👥 Users & Wallet</button>
+        <button class="nav-item" data-tab="bids" onclick="switchAdminTab('bids', this)">📝 Bids & Passbook</button>
+        <button class="nav-item" data-tab="settings" onclick="switchAdminTab('settings', this)">⚙️ Live App Settings</button>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="btn-refresh" onclick="refreshAllAdminData()">🔄 Sync Live Data</button>
+        <button class="btn-logout" onclick="handleAdminLogout()">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="toggleMobileSidebar()">☰</button>
+          <h2 id="adminPageTitle">Dashboard</h2>
+        </div>
+        <div class="topbar-right">
+          <span class="live-pill"><span class="dot"></span> SUPABASE LIVE</span>
+          <span id="adminSyncTime" class="sync-time">--:--</span>
+        </div>
+      </header>
+
+      <section id="tab-dashboard" class="tab-panel active"></section>
+      <section id="tab-markets" class="tab-panel"></section>
+      <section id="tab-results" class="tab-panel"></section>
+      <section id="tab-load" class="tab-panel"></section>
+      <section id="tab-funds" class="tab-panel"></section>
+      <section id="tab-users" class="tab-panel"></section>
+      <section id="tab-bids" class="tab-panel"></section>
+      <section id="tab-settings" class="tab-panel"></section>
+    </main>
+  </div>
+
+  <div id="adminToast" class="admin-toast"></div>
+</body>
+</html>
