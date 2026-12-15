@@ -1,8 +1,8 @@
 /* =========================================================================
    YOLO MATKA - SUPABASE CONNECTION & LIVE SYNC CLIENT
    ========================================================================= */
-const SUPABASE_URL = "https://grdxxaoaejbtmnjkskkg.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_K5Lq0bgzkZOQEaF9aaeJ4g_MoVhdLg2";
+const SUPABASE_URL = "https://vylyvktusffyetifeqcu.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Khox_dfpqXfAmBeA7oIDUQ_W6M_sfr3";
 
 function getSupabaseHeaders() {
   return {
