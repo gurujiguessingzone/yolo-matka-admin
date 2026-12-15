@@ -3,7 +3,6 @@
    ========================================================================= */
 const SUPABASE_URL = "https://vylyvktusffyetifeqcu.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Khox_dfpqXfAmBeA7oIDUQ_W6M_sfr3";
-
 function getSupabaseHeaders() {
   return {
     "Content-Type": "application/json",
